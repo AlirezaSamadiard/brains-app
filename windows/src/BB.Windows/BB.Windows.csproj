@@ -1,0 +1,74 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <RootNamespace>BB.Windows</RootNamespace>
+    <AssemblyName>BB</AssemblyName>
+    <UseWPF>true</UseWPF>
+    <!-- WinForms only for the tray icon and monitor list. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>App\app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <Description>Brains for Windows — the BrainsBalance buddy.</Description>
+    <Product>Brains</Product>
+    <AssemblyTitle>Brains</AssemblyTitle>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <NoWarn>$(NoWarn);CA1416;WFAC010</NoWarn>
+    <!-- Battery and memory: workstation GC without the background GC thread, and a smaller heap. -->
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <TieredPGO>false</TieredPGO>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- WinForms and WPF share type names; WPF wins by default. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BB.Core\BB.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Only the managed wrapper: the native runtime (1.28) already ships with the speech engine. -->
+    <PackageReference Include="Microsoft.ML.OnnxRuntime.Managed" Version="1.22.0" />
+    <PackageReference Include="NAudio" Version="2.2.1" />
+    <PackageReference Include="org.k2fsa.sherpa.onnx" Version="1.13.8" />
+    <PackageReference Include="Tesseract" Version="5.2.0" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.13" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\brain-glyph.png" />
+    <Resource Include="Assets\character-bust.png" />
+    <Resource Include="Assets\character-face.png" />
+    <Resource Include="Assets\character-avatar.png" />
+    <Resource Include="Assets\app-icon-1024.png" />
+    <Resource Include="Assets\Fonts\Vazirmatn.ttf" />
+    <Resource Include="Assets\Fonts\PatrickHand-Regular.ttf" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Bundled engines (filled in by installer/fetch_vendor.sh). -->
+    <None Include="..\..\vendor\whisper\win-x64\**\*" Link="whisper\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Condition="'$(RuntimeIdentifier)' != 'win-arm64'" />
+    <None Include="..\..\vendor\whisper\win-arm64\**\*" Link="whisper\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Condition="'$(RuntimeIdentifier)' == 'win-arm64'" />
+    <EmbeddedResource Include="..\..\vendor\brains.bin" LogicalName="brains.bin" Condition="Exists('..\..\vendor\brains.bin')" />
+    <None Include="..\..\vendor\depth\depth-anything-v2-small-int8.onnx" Link="depth\depth-anything-v2-small-int8.onnx" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\shared\katex\**\*" Link="katex\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\vendor\tesseract\tessdata\*.traineddata" Link="tessdata\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Assets\Fonts\Vazirmatn-OFL.txt" Link="licenses\Vazirmatn-OFL.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Assets\Fonts\PatrickHand-OFL.txt" Link="licenses\PatrickHand-OFL.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

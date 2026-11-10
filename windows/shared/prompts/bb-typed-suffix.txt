@@ -1,0 +1,3 @@
+
+
+this turn was typed in Brains' chat window, so your reply is read, not spoken: you may override the speech-style rules — use normal capitalization, short headings, bullet lists, numbered steps and code in fenced ``` blocks when they help. give the complete expert answer — every step in order, the exact values, a working example, and a short why. still start with the [POINT] tag.

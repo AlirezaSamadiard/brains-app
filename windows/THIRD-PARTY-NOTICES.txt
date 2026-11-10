@@ -1,0 +1,19 @@
+BB for Windows — © 2026 BrainsBalance
+
+BB includes or downloads the following open-source components:
+
+• whisper.cpp + ggml (speech recognition) — MIT License, © The ggml authors
+• Whisper large-v3-turbo model (downloaded on first run) — MIT License, © OpenAI
+• sherpa-onnx (voice engine) — Apache License 2.0, © Xiaomi Corporation and contributors
+• ONNX Runtime — MIT License, © Microsoft Corporation
+• Kokoro-82M voices (downloaded on first run) — Apache License 2.0, © hexgrad
+• Piper "Gyro" Persian voice (downloaded on first run) — MIT License
+• Tesseract OCR + tessdata_fast (Persian screen reading) — Apache License 2.0, © Google and contributors
+• Leptonica — BSD 2-Clause License, © Dan Bloomberg and contributors
+• NAudio — MIT License, © Mark Heath and contributors
+• Vazirmatn font — SIL Open Font License 1.1, © Saber Rastikerdar
+• Microsoft Visual C++ Redistributable — Microsoft Software License Terms
+• .NET runtime — MIT License, © .NET Foundation and contributors
+
+Microsoft Azure Speech (Dilara / Farid voices) and Z.ai (GLM models) are used
+only with the user's own API keys, under those services' own terms.

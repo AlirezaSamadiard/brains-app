@@ -1,0 +1,17 @@
+.DS_Store
+# build output
+mac/build/
+windows/**/bin/
+windows/**/obj/
+windows/dist/
+# secrets — sealed keys are generated at build time from your own keys.json
+**/brains.bin
+**/keys.json
+mac/signing/
+*.p12
+*.keychain*
+.env*
+# large downloads fetched by the build scripts
+windows/vendor/whisper/win-x64/
+windows/vendor/tesseract/tessdata/*.traineddata
+windows/installer/redist/

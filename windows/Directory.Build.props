@@ -1,0 +1,16 @@
+<Project>
+  <PropertyGroup>
+    <Version>2.4.0</Version>
+    <Authors>BrainsBalance</Authors>
+    <Company>BrainsBalance</Company>
+    <Copyright>© 2026 BrainsBalance</Copyright>
+    <Product>Brains for Windows</Product>
+    <NeutralLanguage>en</NeutralLanguage>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+</Project>

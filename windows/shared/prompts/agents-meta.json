@@ -1,0 +1,49 @@
+[
+  {
+    "greeting": [
+      "Hey, I'm Brains, your BrainsBalance buddy.",
+      "Ask me anything about your screen — type below or hold Ctrl + Win to talk."
+    ],
+    "id": "bb",
+    "name": "Brains",
+    "persianName": "برینز",
+    "symbol": "sparkles",
+    "tagline": "Your everyday BrainsBalance buddy"
+  },
+  {
+    "greeting": [
+      "Hey, I'm Marketing Buddy, BrainsBalance's marketer.",
+      "I write campaigns, posts, landing-page copy and launch plans that sound like BrainsBalance. That's what I'm here for.",
+      "Type below whenever you're ready, or hold Ctrl + Win to talk."
+    ],
+    "id": "marketing",
+    "name": "Marketing Buddy",
+    "persianName": "بازاریابی",
+    "symbol": "megaphone.fill",
+    "tagline": "Campaigns, copy, social and launches"
+  },
+  {
+    "greeting": [
+      "Hey, I'm Engineer Buddy, BrainsBalance's main engineer.",
+      "I write and review code, fix bugs, and design how things should be built. Show me the code on your screen and I'll dig in.",
+      "Type below whenever you're ready, or hold Ctrl + Win to talk."
+    ],
+    "id": "engineer",
+    "name": "Engineer Buddy",
+    "persianName": "مهندس",
+    "symbol": "chevron.left.forwardslash.chevron.right",
+    "tagline": "Code, architecture and debugging"
+  },
+  {
+    "greeting": [
+      "Hey, I'm Research Buddy, your researcher.",
+      "I dig into products, markets, competitors and users, and hand you a tidy, sourced brief. That's what I'm here for.",
+      "Type below whenever you're ready, or hold Ctrl + Win to talk."
+    ],
+    "id": "research",
+    "name": "Research Buddy",
+    "persianName": "پژوهشگر",
+    "symbol": "magnifyingglass",
+    "tagline": "Product, market and competitor research"
+  }
+]

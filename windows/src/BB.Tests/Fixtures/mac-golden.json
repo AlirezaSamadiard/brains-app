@@ -1,0 +1,170 @@
+[
+  {
+    "input" : "[POINT:640,52:save button] the save button is right up top. click it and you're done, easy.",
+    "label" : "save button",
+    "pieces" : [
+      " the save button is right up top.",
+      " click it and you're done, easy."
+    ],
+    "screen" : null,
+    "speakable" : " the save button is right up top. click it and you're done, easy.",
+    "spoken" : "the save button is right up top. click it and you're done, easy.",
+    "stripped" : " the save button is right up top. click it and you're done, easy.",
+    "x" : 640,
+    "y" : 52
+  },
+  {
+    "input" : "[POINT:none] html stands for hypertext markup language, it's basically the skeleton of every web page. curious how it connects to the css you're looking at?",
+    "label" : "none",
+    "pieces" : [
+      " html stands for hypertext markup language,",
+      " it's basically the skeleton of every web page.",
+      " curious how it connects to the css you're looking at?"
+    ],
+    "screen" : null,
+    "speakable" : " html stands for hypertext markup language, it's basically the skeleton of every web page. curious how it connects to the css you're looking at?",
+    "spoken" : "html stands for hypertext markup language, it's basically the skeleton of every web page. curious how it connects to the css you're looking at?",
+    "stripped" : " html stands for hypertext markup language, it's basically the skeleton of every web page. curious how it connects to the css you're looking at?",
+    "x" : null,
+    "y" : null
+  },
+  {
+    "input" : "[POINT:880,40:share button][STEP:1:880,40:share][STEP:2:640,420:copy link] first hit share up top, then copy link in the menu that pops up.",
+    "label" : "share button",
+    "pieces" : [
+      " first hit share up top,",
+      " then copy link in the menu that pops up."
+    ],
+    "screen" : null,
+    "speakable" : " first hit share up top, then copy link in the menu that pops up.",
+    "spoken" : "first hit share up top, then copy link in the menu that pops up.",
+    "stripped" : " first hit share up top, then copy link in the menu that pops up.",
+    "x" : 880,
+    "y" : 40
+  },
+  {
+    "input" : "[POINT:400,300:terminal:screen2] that's over on your other monitor — see the terminal window?",
+    "label" : "terminal",
+    "pieces" : [
+      " that's over on your other monitor — see the terminal window?"
+    ],
+    "screen" : 2,
+    "speakable" : " that's over on your other monitor — see the terminal window?",
+    "spoken" : "that's over on your other monitor — see the terminal window?",
+    "stripped" : " that's over on your other monitor — see the terminal window?",
+    "x" : 400,
+    "y" : 300
+  },
+  {
+    "input" : "[POINT:640,52:دکمه ذخیره] سلام! دکمه ذخیره همین بالاست، روش کلیک کن تا تغییراتت ذخیره بشه. بعد از اون می‌تونی با خیال راحت پنجره رو ببندی. اگه سوالی داشتی بپرس.",
+    "label" : "دکمه ذخیره",
+    "pieces" : [
+      " سلام! دکمه ذخیره همین بالاست، روش کلیک کن تا تغییراتت ذخیره بشه.",
+      " بعد از اون می‌تونی با خیال راحت پنجره رو ببندی. اگه سوالی داشتی بپرس."
+    ],
+    "screen" : null,
+    "speakable" : " سلام! دکمه ذخیره همین بالاست، روش کلیک کن تا تغییراتت ذخیره بشه. بعد از اون می‌تونی با خیال راحت پنجره رو ببندی. اگه سوالی داشتی بپرس.",
+    "spoken" : "سلام! دکمه ذخیره همین بالاست، روش کلیک کن تا تغییراتت ذخیره بشه. بعد از اون می‌تونی با خیال راحت پنجره رو ببندی. اگه سوالی داشتی بپرس.",
+    "stripped" : " سلام! دکمه ذخیره همین بالاست، روش کلیک کن تا تغییراتت ذخیره بشه. بعد از اون می‌تونی با خیال راحت پنجره رو ببندی. اگه سوالی داشتی بپرس.",
+    "x" : 640,
+    "y" : 52
+  },
+  {
+    "input" : "[BOX:100,200,400,500:settings panel][POINT:250,350:panel] here's the whole settings panel, everything you need lives in there; take your time.",
+    "label" : "panel",
+    "pieces" : [
+      " here's the whole settings panel,",
+      " everything you need lives in there; take your time."
+    ],
+    "screen" : null,
+    "speakable" : " here's the whole settings panel, everything you need lives in there; take your time.",
+    "spoken" : "here's the whole settings panel, everything you need lives in there; take your time.",
+    "stripped" : " here's the whole settings panel, everything you need lives in there; take your time.",
+    "x" : 250,
+    "y" : 350
+  },
+  {
+    "input" : "Hi! I'm BB, your buddy from BrainsBalance, and I can help with this screen. Click the blue Save button, then close the window.\nNew line here.",
+    "label" : null,
+    "pieces" : [
+      "Hi!",
+      " I'm BB, your buddy from BrainsBalance, and I can help with this screen.",
+      " Click the blue Save button, then close the window.",
+      "\nNew line here."
+    ],
+    "screen" : null,
+    "speakable" : "Hi! I'm BB, your buddy from BrainsBalance, and I can help with this screen. Click the blue Save button, then close the window.\nNew line here.",
+    "spoken" : "Hi! I'm BB, your buddy from BrainsBalance, and I can help with this screen. Click the blue Save button, then close the window.\nNew line here.",
+    "stripped" : "Hi! I'm BB, your buddy from BrainsBalance, and I can help with this screen. Click the blue Save button, then close the window.\nNew line here.",
+    "x" : null,
+    "y" : null
+  },
+  {
+    "input" : "no tags at all, just a plain answer with a comma, and another clause that keeps going for quite a while; then a semicolon.",
+    "label" : null,
+    "pieces" : [
+      "no tags at all, just a plain answer with a comma,",
+      " and another clause that keeps going for quite a while; then a semicolon."
+    ],
+    "screen" : null,
+    "speakable" : "no tags at all, just a plain answer with a comma, and another clause that keeps going for quite a while; then a semicolon.",
+    "spoken" : "no tags at all, just a plain answer with a comma, and another clause that keeps going for quite a while; then a semicolon.",
+    "stripped" : "no tags at all, just a plain answer with a comma, and another clause that keeps going for quite a while; then a semicolon.",
+    "x" : null,
+    "y" : null
+  },
+  {
+    "input" : "[POINT:none] here's the fix. ```swift\nlet reversed = String(text.reversed())\nprint(reversed)\n``` that flips the string, and it's in the chat for you.",
+    "label" : "none",
+    "pieces" : [
+      " here's the fix.",
+      "   that flips the string, and it's in the chat for you."
+    ],
+    "screen" : null,
+    "speakable" : " here's the fix.   that flips the string, and it's in the chat for you.",
+    "spoken" : "here's the fix. ```swift\nlet reversed = String(text.reversed())\nprint(reversed)\n``` that flips the string, and it's in the chat for you.",
+    "stripped" : " here's the fix. ```swift\nlet reversed = String(text.reversed())\nprint(reversed)\n``` that flips the string, and it's in the chat for you.",
+    "x" : null,
+    "y" : null
+  },
+  {
+    "input" : "[POINT:none] run `npm install` first, then **start** the server; it should be ready in a second.",
+    "label" : "none",
+    "pieces" : [
+      " run  first, then start the server;",
+      " it should be ready in a second."
+    ],
+    "screen" : null,
+    "speakable" : " run  first, then start the server; it should be ready in a second.",
+    "spoken" : "run `npm install` first, then **start** the server; it should be ready in a second.",
+    "stripped" : " run `npm install` first, then **start** the server; it should be ready in a second.",
+    "x" : null,
+    "y" : null
+  },
+  {
+    "input" : "[POINT:none] اين كد رو ببين: ```python\nprint('hi')\n``` همين كافيه، خيالت راحت.",
+    "label" : "none",
+    "pieces" : [
+      " این کد رو ببین:   همین کافیه، خیالت راحت."
+    ],
+    "screen" : null,
+    "speakable" : " این کد رو ببین:   همین کافیه، خیالت راحت.",
+    "spoken" : "اين كد رو ببين: ```python\nprint('hi')\n``` همين كافيه، خيالت راحت.",
+    "stripped" : " اين كد رو ببين: ```python\nprint('hi')\n``` همين كافيه، خيالت راحت.",
+    "x" : null,
+    "y" : null
+  },
+  {
+    "input" : "[POINT:none] unfinished code ```js\nconsole.log(1)",
+    "label" : "none",
+    "pieces" : [
+      " unfinished code "
+    ],
+    "screen" : null,
+    "speakable" : " unfinished code ",
+    "spoken" : "unfinished code ```js\nconsole.log(1)",
+    "stripped" : " unfinished code ```js\nconsole.log(1)",
+    "x" : null,
+    "y" : null
+  }
+]

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="{{LANG}}" dir="{{DIR}}">
+<head>
+<meta charset="utf-8">
+<title>{{TITLE}}</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<style>
+  @page { size: A4; margin: 16mm 15mm; }
+  body { font: 11.5pt/1.55 -apple-system, "Segoe UI", Tahoma, sans-serif; color: #1d1d1f; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  header { border-bottom: 2px solid #1d1d1f; padding-bottom: 8px; margin-bottom: 14px; }
+  header h1 { font-size: 18pt; margin: 0; }
+  header p { margin: 2px 0 0; color: #6e6e73; font-size: 9.5pt; }
+  section { break-inside: avoid-page; padding: 10px 0 14px; border-bottom: 1px solid #d2d2d7; }
+  h2 { font-size: 13pt; margin: 0 0 6px; display: flex; gap: 10px; align-items: baseline; }
+  .number { background: #1d1d1f; color: #fff; border-radius: 5px; padding: 1px 9px; }
+  .points { color: #6e6e73; font-size: 9.5pt; font-weight: normal; }
+  .question { color: #6e6e73; font-size: 10pt; margin-bottom: 8px; }
+  .working p { margin: 4px 0; }
+  .final { margin-top: 8px; border: 2px solid #1d1d1f; border-radius: 6px; padding: 6px 10px; display: inline-block; font-weight: 600; }
+  .final span { color: #6e6e73; font-weight: normal; margin-inline-end: 6px; }
+  .final p { display: inline; margin: 0; }
+  .flag { color: #b3261e; font-size: 9.5pt; margin-top: 6px; }
+  .katex-display { margin: 6px 0; overflow-x: auto; }
+  ul, ol { margin: 4px 0; padding-inline-start: 22px; }
+</style>
+</head>
+<body>
+<header><h1>{{TITLE}}</h1><p>{{SUBTITLE}}</p></header>
+{{BLOCKS}}
+<script>
+  renderMathInElement(document.body, { delimiters: [ {left: "$$", right: "$$", display: true}, {left: "\\[", right: "\\]", display: true}, {left: "$", right: "$", display: false}, {left: "\\(", right: "\\)", display: false} ], throwOnError: false });
+  document.title = document.title;
+  window.brainsReady = true;
+</script>
+</body>
+</html>

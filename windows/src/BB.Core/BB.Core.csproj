@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>BB</RootNamespace>
+    <AssemblyName>BB.Core</AssemblyName>
+    <Description>BB shared core: chat history, buddies, prompts, sentence splitting, pointing tags, Z.ai client, skills.</Description>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Reads PDFs for background jobs (free, Apache-2.0). -->
+    <PackageReference Include="PdfPig" Version="0.1.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The exact Mac prompts and buddy data (exported from the Mac app). -->
+    <EmbeddedResource Include="..\..\shared\prompts\*.txt" LogicalName="prompts/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\shared\prompts\*.json" LogicalName="prompts/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\shared\prompts\*.html" LogicalName="prompts/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\shared\diagrams.json" LogicalName="prompts/diagrams.json" />
+    <EmbeddedResource Include="..\..\shared\models.json" LogicalName="prompts/models.json" />
+    <EmbeddedResource Include="..\..\shared\icons.json" LogicalName="prompts/icons.json" />
+  </ItemGroup>
+
+</Project>
