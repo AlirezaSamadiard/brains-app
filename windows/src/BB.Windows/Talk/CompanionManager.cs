@@ -133,6 +133,8 @@ public sealed class CompanionManager
             return unlocked ? KeyStore.Shared.Value(ApiKeyKind.Zai) : null;
         };
         JobRunner.Shared.JobFinished += job => dispatcher.BeginInvoke(() => AnnounceFinishedJob(job));
+        // The agent's hands: sandboxed code, media, charts, PDFs, files, approvals.
+        AgentPowerHost.Install(dispatcher);
         AgentTools.OpenLinkHandler = url => dispatcher.BeginInvoke(() =>
         {
             try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(url) { UseShellExecute = true }); }

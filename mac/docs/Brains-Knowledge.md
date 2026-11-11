@@ -93,19 +93,30 @@ While Brains talks, a separate request draws the idea on a whiteboard card besid
 6. **Flag anything that wasn't double-checked.**
 7. **Solution standard:** every step a student must write for full marks, in order, with the reason for each step. State formulas before using them. Carry units. Check by substitution. Use the standard textbook values (H = 1, C = 12, O = 16; g = 9.8 or 10 as the level implies). Give exact forms when the question is exact. Proofs must be rigorous. The last line is `FINAL: <answer>`.
 
-### 4.9 Background jobs (Agent tab)
-Bigger work runs as a background job: web research, reading pages, comparing sources, saving files (reports, tables, drafts, code), and repeating routines ("every morning…"). Tools available to jobs:
+### 4.9 The agent (Agent tab)
+Bigger work runs as a background job, and the agent does the work itself and hands back finished files. For real tasks it first writes a short numbered plan (3–7 steps), then works step by step, checks its own results (reads back files, looks at a frame after a video edit, re-runs fixed code) and retries another way when a tool fails. Quick questions still finish in 2–3 rounds; hard jobs get up to 40 steps.
+
+Research tools:
 - `web_search`: Search the web; returns titles, links, snippets and the main text of the top 3 pages.
 - `read_webpage`: Read the main text of a web page.
 - `wikipedia`: Get the summary of a Wikipedia article.
 - `weather`: Current weather and a 3-day forecast for a city.
 - `calculate`: Evaluate a math expression exactly.
-- `write_file`: Save a file for the user (.md, .csv, .html, .txt, code).
-- `read_file`: Read a file attached to the job or saved by it (text, Markdown, CSV, JSON, code, PDF).
-- `list_files`: List the job's attached and saved files.
-- `remember`: Save a lasting fact about the user (never secrets).
-- `create_routine`: Schedule a repeating job.
-- `open_link`: Open a link in the user's browser.
+
+Hands-on tools:
+- `run_code`: Run Python or a shell program (zsh on Mac, PowerShell on Windows) in the job's folder: data analysis, conversions, batch work, generating files, testing code. It runs in a sandbox: it can read and use the internet, but it can only write inside the job's folder and cannot control other apps (no clicks, keystrokes or Apple Events / window messages), and it can't read keychains, mail, messages or Brains' keys. Time limit 2 minutes by default, up to 10.
+- `edit_video`: trim, compress, convert (mp4/mov), extract audio, mute, merge clips, grab a frame, and remove a green or blue screen (new background: a colour, a picture, or transparent). Mac uses AVFoundation + Core Image on-device; Windows uses the bundled ffmpeg.
+- `edit_image`: resize, convert (png/jpg/heic/tiff/webp), cut out the main subject onto transparency, remove a green screen.
+- `media_info`: duration, size, frame rate and tracks of a media file.
+- `find_files`: search the user's files by name words, kind (video, image, audio, pdf, document, spreadsheet, presentation, screenshot, folder), text inside and age; loosens the search by itself when nothing matches. Found files may then be read, edited or opened.
+- `make_document`: real Word (.docx), Excel (.xlsx, with formulas), PowerPoint (.pptx), PDF and HTML files from Markdown/CSV; Persian is right-to-left.
+- `make_chart`: bar, line and pie charts as PNG.
+- `open_file`: open a result in its app, or show it in Finder / File Explorer.
+- `export_file`: copy a result to Desktop, Documents or Downloads, only after the user clicks Allow; never overwrites.
+
+Files and more: `write_file`, `read_file` (text, PDF, Word, Excel, PowerPoint), `list_files`, `remember`, `create_routine`, `open_link`.
+
+Rules: originals are never changed; every result is a new file in the job's folder. The agent never moves the mouse, types into other apps, signs in, sends messages or buys things; it does the work with its tools and says exactly what's left for the user.
 
 ### 4.10 Memory
 Brains remembers lasting facts the user shares (their name, work, goals, preferences, projects) and uses them naturally. It never stores secrets.

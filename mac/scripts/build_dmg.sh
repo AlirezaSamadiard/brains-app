@@ -13,7 +13,7 @@ APP_NAME="BB"
 # What people see: the app is called Brains (the executable and data folders keep "BB").
 DISPLAY_NAME="Brains"
 BUNDLE_ID="com.brainsbalance.bb"
-APP_VERSION="2.4.0"
+APP_VERSION="2.5.0"
 APP_DIR="$BUILD_DIR/app.noindex/$DISPLAY_NAME.app"  # ".noindex": Spotlight / Launchpad skip it
 DMG_PATH="$BUILD_DIR/$APP_NAME.dmg"
 # FULL_EDITION=1 bundles the speech engine model and voices inside the app

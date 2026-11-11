@@ -63,6 +63,7 @@
     <!-- Bundled engines (filled in by installer/fetch_vendor.sh). -->
     <None Include="..\..\vendor\whisper\win-x64\**\*" Link="whisper\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Condition="'$(RuntimeIdentifier)' != 'win-arm64'" />
     <None Include="..\..\vendor\whisper\win-arm64\**\*" Link="whisper\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Condition="'$(RuntimeIdentifier)' == 'win-arm64'" />
+    <None Include="..\..\vendor\ffmpeg\*" Link="ffmpeg\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\..\vendor\ffmpeg\ffmpeg.exe')" />
     <EmbeddedResource Include="..\..\vendor\brains.bin" LogicalName="brains.bin" Condition="Exists('..\..\vendor\brains.bin')" />
     <None Include="..\..\vendor\depth\depth-anything-v2-small-int8.onnx" Link="depth\depth-anything-v2-small-int8.onnx" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\shared\katex\**\*" Link="katex\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />

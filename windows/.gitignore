@@ -7,3 +7,4 @@ vendor/whisper/win-x64/
 vendor/tesseract/tessdata/*.traineddata
 installer/redist/
 vendor/brains.bin
+vendor/ffmpeg/

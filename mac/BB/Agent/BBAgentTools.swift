@@ -14,6 +14,9 @@
 //    • create_routine  daily/weekly jobs
 //    • open_link     opens a web link in the default browser
 //
+//  The tools that do hands-on work (code, media, documents, charts, finding
+//  and opening files) live in BBAgentPower.swift.
+//
 //  BB never moves the mouse, types into other apps or signs in anywhere.
 //
 
@@ -25,6 +28,8 @@ struct BBAgentToolContext {
     let jobID: UUID
     let jobFolderURL: URL
     let attachedFileURLs: [URL]
+    /// The user's own words (request + follow-ups): paths they typed may be used.
+    var userText: String = ""
 }
 
 enum BBAgentTools {
@@ -41,8 +46,11 @@ enum BBAgentTools {
         return URLSession(configuration: configuration)
     }()
 
-    /// OpenAI-style function definitions sent to the model.
-    static let definitions: [[String: Any]] = [
+    /// OpenAI-style function definitions sent to the model: the research
+    /// tools here plus the "hands" in BBAgentPower.
+    static var definitions: [[String: Any]] { researchDefinitions + BBAgentPower.definitions }
+
+    private static let researchDefinitions: [[String: Any]] = [
         function("web_search", "Search the web. Returns titles, links and snippets, plus the main text of the top 3 pages, so you usually don't need read_webpage. Use short, specific queries; call it several times at once for different angles.",
                  ["query": ["type": "string", "description": "What to search for"]], required: ["query"]),
         function("read_webpage", "Read the main text of a web page (from a search result or a link the user gave).",
@@ -93,7 +101,7 @@ enum BBAgentTools {
         case "remember": return "Remembering: \(argument("fact"))"
         case "create_routine": return "Setting up the routine “\(argument("title"))”"
         case "open_link": return "Opening \(URL(string: argument("url"))?.host ?? "a link")"
-        default: return "Using \(name)"
+        default: return BBAgentPower.describe(name: name, arguments: arguments) ?? "Using \(name)"
         }
     }
 
@@ -113,7 +121,7 @@ enum BBAgentTools {
             case "remember": output = await MainActor.run { BBMemory.remember(argument("fact")) } ? "Saved to memory." : "Already known (or memory is off)."
             case "create_routine": output = await createRoutine(arguments: arguments)
             case "open_link": output = await openLink(argument("url"))
-            default: output = "Unknown tool \(name)."
+            default: output = BBAgentPower.names.contains(name) ? try await BBAgentPower.run(name: name, arguments: arguments, context: context) : "Unknown tool \(name)."
             }
         } catch {
             output = "Error: \(error.localizedDescription)"
@@ -369,12 +377,14 @@ enum BBAgentTools {
             return attached
         }
         let savedURL = context.jobFolderURL.appendingPathComponent(name)
-        return FileManager.default.fileExists(atPath: savedURL.path) ? savedURL : nil
+        if FileManager.default.fileExists(atPath: savedURL.path) { return savedURL }
+        // files found with find_files, or paths the user typed
+        return BBAgentPower.resolveInput(filename, context: context)
     }
 
     static func readFile(filename: String, context: BBAgentToolContext) throws -> String {
         guard let fileURL = accessibleFileURL(named: filename, context: context) else {
-            return "Brains can only read files attached to this job or saved by it. Use list_files."
+            return "Brains can only read files attached to this job, saved by it, or found with find_files (use the full path). Use list_files or find_files."
         }
         return readDocumentText(at: fileURL) ?? "Couldn't read \(fileURL.lastPathComponent) as text."
     }
@@ -383,6 +393,10 @@ enum BBAgentTools {
     static func readDocumentText(at fileURL: URL) -> String? {
         let fileExtension = fileURL.pathExtension.lowercased()
         if fileExtension == "pdf" { return PDFDocument(url: fileURL)?.string }
+        if ["docx", "xlsx", "pptx"].contains(fileExtension) {
+            let text = DocumentKit.read(fileURL)
+            if !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return text }
+        }
         if ["rtf", "rtfd", "doc", "docx", "odt", "html", "htm", "webarchive"].contains(fileExtension) {
             return (try? NSAttributedString(url: fileURL, options: [:], documentAttributes: nil))?.string
         }

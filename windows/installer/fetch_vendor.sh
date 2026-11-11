@@ -2,6 +2,8 @@
 # Downloads the native engines BB for Windows bundles:
 #   • whisper.cpp's official Windows build (whisper-server.exe + ggml DLLs, MIT)
 #   • Tesseract "fas" (Persian) data from tessdata_fast (Apache-2.0)
+#   • ffmpeg (gyan.dev "essentials" build, GPLv3) for the agent's video/audio/image edits —
+#     run as a separate program; its licence and source link ship next to it
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 WHISPER_RELEASE="b5454"
@@ -19,4 +21,12 @@ fi
 if [ ! -f "$ROOT/vendor/tesseract/tessdata/fas.traineddata" ]; then
     curl -sSL -o "$ROOT/vendor/tesseract/tessdata/fas.traineddata" https://github.com/tesseract-ocr/tessdata_fast/raw/main/fas.traineddata
 fi
-ls -la "$ROOT/vendor/whisper/win-x64" "$ROOT/vendor/tesseract/tessdata"
+mkdir -p "$ROOT/vendor/ffmpeg"
+if [ ! -f "$ROOT/vendor/ffmpeg/ffmpeg.exe" ]; then
+    curl -sSL -o "$TMP/ffmpeg.zip" "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip"
+    unzip -q "$TMP/ffmpeg.zip" -d "$TMP/ffmpeg"
+    cp "$TMP"/ffmpeg/ffmpeg-*/bin/ffmpeg.exe "$ROOT/vendor/ffmpeg/"
+    cp "$TMP"/ffmpeg/ffmpeg-*/LICENSE "$ROOT/vendor/ffmpeg/LICENSE-ffmpeg.txt"
+    printf 'ffmpeg (https://ffmpeg.org), build from https://www.gyan.dev/ffmpeg/builds/\nLicensed under the GNU GPL v3 (see LICENSE-ffmpeg.txt). Source: https://ffmpeg.org/download.html\n' > "$ROOT/vendor/ffmpeg/README-ffmpeg.txt"
+fi
+ls -la "$ROOT/vendor/whisper/win-x64" "$ROOT/vendor/tesseract/tessdata" "$ROOT/vendor/ffmpeg"

@@ -8,13 +8,16 @@ using BB.Speech;
 
 namespace BB.Jobs;
 
-public sealed record AgentToolContext(Guid JobId, string JobFolder, IReadOnlyList<string> AttachedFiles);
+/// <param name="UserText">The user's own words (request + follow-ups): paths they typed may be used.</param>
+public sealed record AgentToolContext(Guid JobId, string JobFolder, IReadOnlyList<string> AttachedFiles, string UserText = "");
 
 /// <summary>
 /// The tools a BB job can use (Mac: BBAgentTools). Every one is free and needs
 /// no account or key: DuckDuckGo search (Wikipedia as backup), reading web
 /// pages, Wikipedia, Open-Meteo weather, a calculator, files inside the job's
 /// folder in Documents\BB Jobs, memory, routines and opening links.
+/// The hands-on tools (code, media, documents, charts, finding and opening
+/// files) live in AgentPower.
 /// BB never moves the mouse, types into other apps or signs in anywhere.
 /// </summary>
 public static class AgentTools
@@ -62,7 +65,7 @@ public static class AgentTools
             ? new JsonObject { ["type"] = "string" }
             : new JsonObject { ["type"] = "string", ["description"] = description };
 
-        return new JsonArray
+        var definitions = new JsonArray
         {
             Function("web_search", "Search the web. Returns titles, links and snippets, plus the main text of the top 3 pages, so you usually don't need read_webpage. Use short, specific queries; call it several times at once for different angles.",
                 new JsonObject { ["query"] = Text("What to search for") }, "query"),
@@ -92,6 +95,9 @@ public static class AgentTools
             Function("open_link", "Open a web link in the user's browser so they can see it.",
                 new JsonObject { ["url"] = Text() }, "url"),
         };
+        // The hands-on tools (code, media, documents, charts, files) — AgentPower.
+        foreach (var definition in AgentPower.Definitions()) { definitions.Add(definition); }
+        return definitions;
     }
 
     public static string DescribeCall(string name, JsonObject arguments)
@@ -111,7 +117,7 @@ public static class AgentTools
             "remember" => $"Remembering: {Argument("fact")}",
             "create_routine" => $"Setting up the routine “{Argument("title")}”",
             "open_link" => $"Opening {Host(Argument("url"))}",
-            _ => $"Using {name}",
+            _ => AgentPower.Describe(name, arguments) ?? $"Using {name}",
         };
     }
 
@@ -134,6 +140,7 @@ public static class AgentTools
                 "remember" => Memory.Remember(Argument("fact")) ? "Saved to memory." : "Already known (or memory is off).",
                 "create_routine" => CreateRoutine(arguments),
                 "open_link" => OpenLink(Argument("url")),
+                _ when AgentPower.Names.Contains(name) => await AgentPower.RunAsync(name, arguments, context, cancellationToken),
                 _ => $"Unknown tool {name}.",
             };
         }
@@ -362,13 +369,15 @@ public static class AgentTools
         var attached = context.AttachedFiles.FirstOrDefault(path => Path.GetFileName(path) == name || path == fileName);
         if (attached is not null) { return attached; }
         var saved = Path.Combine(context.JobFolder, name);
-        return File.Exists(saved) ? saved : null;
+        if (File.Exists(saved)) { return saved; }
+        // files found with find_files, or paths the user typed
+        return AgentPower.ResolveInput(fileName, context);
     }
 
     public static string ReadFile(string fileName, AgentToolContext context)
     {
         var filePath = AccessibleFile(fileName, context);
-        if (filePath is null) { return "Brains can only read files attached to this job or saved by it. Use list_files."; }
+        if (filePath is null) { return "Brains can only read files attached to this job, saved by it, or found with find_files (use the full path). Use list_files or find_files."; }
         return DocumentReader.Text(filePath) ?? $"Couldn't read {Path.GetFileName(filePath)} as text.";
     }
 
@@ -447,6 +456,7 @@ public static class DocumentReader
             var extension = Path.GetExtension(filePath).TrimStart('.').ToLowerInvariant();
             if (extension == "pdf") { return PdfText(File.ReadAllBytes(filePath)); }
             if (extension == "docx") { return DocxText(filePath); }
+            if (extension is "xlsx" or "pptx") { return DocumentKit.Read(filePath) is { Length: > 0 } office ? office : null; }
             var info = new FileInfo(filePath);
             if (info.Length > 5_000_000) { return null; }
             var text = File.ReadAllText(filePath);

@@ -108,7 +108,7 @@ public class JobTests
     public void ToolDefinitionsAreValid()
     {
         var definitions = AgentTools.Definitions();
-        Assert.Equal(11, definitions.Count);
+        Assert.Equal(20, definitions.Count); // 11 research tools + 9 hands-on tools, same as the Mac
         Assert.All(definitions, definition => Assert.Equal("function", definition!["type"]!.ToString()));
     }
 
